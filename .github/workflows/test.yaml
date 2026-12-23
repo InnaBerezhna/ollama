@@ -464,13 +464,13 @@ jobs:
         run: .github/scripts/prepare_mlx_darwin.sh
       - name: Find the Metal kernel cache
         if: ${{ startsWith(matrix.os, 'macos') }}
-        run: echo "METAL_CACHE=$(getconf DARWIN_USER_CACHE_DIR)com.apple.metal" >> "$GITHUB_ENV"
+        run: echo "METAL_CACHE=$(getconf DARWIN_USER_CACHE_DIR)ollama-*.test/com.apple.metal" >> "$GITHUB_ENV"
       - name: Cache built Metal kernels
         if: ${{ startsWith(matrix.os, 'macos') }}
         uses: actions/cache@v4
         with:
           path: ${{ env.METAL_CACHE }}
-          key: metal-${{ hashFiles('MLX_VERSION') }}-${{ hashFiles('mlx/**', 'mlxrunner/**') }}
+          key: metal-${{ hashFiles('MLX_VERSION') }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}
           restore-keys: metal-${{ hashFiles('MLX_VERSION') }}-
       - name: Stub the UI
         if: ${{ !startsWith(matrix.os, 'ubuntu') }}
@@ -512,13 +512,13 @@ jobs:
         run: .github/scripts/prepare_mlx_darwin.sh
       - name: Find the Metal kernel cache
         if: ${{ startsWith(matrix.os, 'macos') }}
-        run: echo "METAL_CACHE=$(getconf DARWIN_USER_CACHE_DIR)com.apple.metal" >> "$GITHUB_ENV"
+        run: echo "METAL_CACHE=$(getconf DARWIN_USER_CACHE_DIR)ollama-*.test/com.apple.metal" >> "$GITHUB_ENV"
       - name: Cache built Metal kernels
         if: ${{ startsWith(matrix.os, 'macos') }}
         uses: actions/cache@v4
         with:
           path: ${{ env.METAL_CACHE }}
-          key: metal-${{ hashFiles('MLX_VERSION') }}-${{ hashFiles('mlx/**', 'mlxrunner/**') }}
+          key: metal-${{ hashFiles('MLX_VERSION') }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}
           restore-keys: metal-${{ hashFiles('MLX_VERSION') }}-
       - name: Stub the UI
         run: mkdir -p app/ui/app/dist && touch app/ui/app/dist/index.html
